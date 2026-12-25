@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Twiggy Genie",
+    "slug": "twiggy-genie",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "twiggygenie",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#171322"
+    },
+    "android": {
+      "package": "com.twiggygenie.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#171322"
+      },
+      "permissions": [
+        "INTERNET"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "commerceApiUrl": "https://REPLACE_WITH_DEPLOYED_COMMERCE_API_URL"
+    }
+  }
+}

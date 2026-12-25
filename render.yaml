@@ -1,0 +1,72 @@
+# Render Blueprint for Twiggy Genie Backend Services
+# Fill all `sync: false` secrets securely in the Render Dashboard — NEVER commit real values.
+services:
+  - type: web
+    name: twiggy-genie-commerce-api
+    runtime: docker
+    rootDir: commerce-api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: MCP_SERVICE_TOKEN
+        sync: false
+      - key: MCP_CLIENT_API_KEY
+        sync: false
+      - key: MCP_SERVER_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: HIGH_VALUE_ORDER_CONFIRM_THRESHOLD_INR
+        value: "2000"
+      - key: REQUIRE_EXPLICIT_CONFIRMATION
+        value: "true"
+
+  - type: web
+    name: twiggy-genie-mcp-server
+    runtime: docker
+    rootDir: mcp-server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MCP_PATH
+        value: /mcp
+      - key: MCP_AUTH_ENABLED
+        value: "true"
+      - key: HIGH_VALUE_ORDER_CONFIRM_THRESHOLD_INR
+        value: "2000"
+      - key: REQUIRE_CONFIRMATION_TOKEN
+        value: "true"
+      - key: COMMERCE_API_BASE_URL
+        sync: false
+      - key: COMMERCE_API_SERVICE_TOKEN
+        sync: false
+      - key: MCP_CLIENT_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

@@ -1,0 +1,17 @@
+# Exclude secrets, local virtualenvs, caches, and tests from Docker image
+.env
+.env.*
+*.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+*.db
+*.sqlite*
+.git/
+.gitignore
+README.md

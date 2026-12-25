@@ -1,0 +1,12 @@
+# Exclude secrets, local deps, build outputs, and tests from Docker image
+.env
+.env.*
+*.env
+node_modules/
+dist/
+coverage/
+tests/
+*.log
+.git/
+.gitignore
+README.md
