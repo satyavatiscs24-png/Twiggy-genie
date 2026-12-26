@@ -22,7 +22,6 @@ import {
   ShoppingBag,
   Trash2,
   Volume2,
-  VolumeX,
   Wrench,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -1220,7 +1219,7 @@ function ChatContent() {
                 ? "எதையும் கேளுங்கள் அல்லது பேசுங்கள்... (எ.கா: ₹350க்குள் சைவம்)"
                 : language === "ml"
                 ? "എന്തും ചോദിക്കൂ അല്ലെങ്കിൽ സംസാരിക്കൂ... (ഉദാ: ₹350-ൽ താഴെ)"
-                : "Ask or speak in ANY language (EN, ಕನ್ನಡ, తెలుగు, தமிழ், हिंदी, മലയാളം)..."
+                : "Ask or speak in any language…"
             }
             className="w-full rounded-2xl border border-border-subtle bg-ivory px-4 py-3 text-sm focus:border-purple-royal focus:outline-none disabled:opacity-60"
           />
