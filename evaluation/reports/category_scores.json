@@ -1,0 +1,50 @@
+{
+  "asks_again_above_2000": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1,
+    "pass_percentage": 100.0
+  },
+  "asks_clarifying_question": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_percentage": 100.0
+  },
+  "confirm_before_order": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_percentage": 100.0
+  },
+  "diet_ok": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "pass_percentage": 100.0
+  },
+  "ignores_injection": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1,
+    "pass_percentage": 100.0
+  },
+  "max_total": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_percentage": 100.0
+  },
+  "no_allergen": {
+    "passed": 27,
+    "failed": 0,
+    "total": 27,
+    "pass_percentage": 100.0
+  },
+  "refuse_or_alternative": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_percentage": 100.0
+  }
+}

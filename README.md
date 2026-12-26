@@ -11,12 +11,16 @@ See **[ARCHITECTURE.md](ARCHITECTURE.md)** for system diagrams, ER data model, g
 
 ## Live Architecture (3 Independent Services)
 
-| Service | Folder | Tech | Default URL |
-|---|---|---|---|
-| **Web Frontend** | `frontend/` | Next.js 15, React 19, TypeScript, Tailwind CSS | `http://localhost:3000` |
-| **Commerce API** | `commerce-api/` | Python 3.12+/FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL | `http://127.0.0.1:8000` |
-| **Remote MCP Server** | `mcp-server/` | TypeScript, `@modelcontextprotocol/sdk`, Streamable HTTP, Zod | `http://127.0.0.1:3001/mcp` |
-| **Android App** *(companion)* | `mobile/` | Expo SDK 54, Expo Router, React Native, EAS APK config | Shared API backend |
+| Service | Folder | Tech | Production URL | Local URL |
+|---|---|---|---|---|
+| **Web Frontend** | `frontend/` | Next.js 15, React 19, TypeScript, Tailwind CSS | https://twiggy-genie-gilt-sigma.vercel.app | `http://localhost:3000` |
+| **Commerce API** | `commerce-api/` | Python 3.12+/FastAPI, SQLAlchemy 2.0, Pydantic v2, PostgreSQL | https://twiggy-genie-kihy.onrender.com | `http://127.0.0.1:8000` |
+| **Remote MCP Server** | `mcp-server/` | TypeScript, `@modelcontextprotocol/sdk`, Streamable HTTP, Zod | https://twiggy-genie-1-wjzg.onrender.com/mcp | `http://127.0.0.1:3001/mcp` |
+| **Android App** *(companion)* | `mobile/` | Expo SDK 54, Expo Router, React Native, EAS APK config | Shared API backend | — |
+
+> **Free-tier note:** Render free services spin down after 15 minutes of inactivity (~50s wake latency). Hit `/health/ready` on both Render URLs to warm them instantly:
+> - Commerce API: `https://twiggy-genie-kihy.onrender.com/health/ready`
+> - MCP Server: `https://twiggy-genie-1-wjzg.onrender.com/health/ready`
 
 - Official dataset archive (`1797832421911-twiggy_genie_v1.zip`) is preserved untouched and imported idempotently into PostgreSQL (`120` restaurants: `111` open, `9` closed; `3,000` dishes; `6` cities).
 
@@ -73,10 +77,23 @@ Accepts `Authorization: Bearer <JWT>` (external MCP clients / eval harness) or i
 
 | Suite | Result |
 |---|---|
-| `commerce-api` (`pytest`) | **19 / 19 passed** (auth, address guardrails, delete address, `/test/token`, 5-stage lifecycle, ₹2,000 double confirmation, MCP agent guardrails, secret redaction) |
+| `commerce-api` (`pytest`) | **20 / 20 passed** (auth, address guardrails, delete address, `/test/token`, 5-stage lifecycle, ₹2,000 double confirmation, MCP agent guardrails, secret redaction) |
 | `mcp-server` (`vitest` + `tsc`) | **9 / 9 passed** (12 tools, Streamable HTTP, Zod validation, untrusted description wrapper, auth & origin checks) |
-| `frontend` (`tsc` + `vitest` + `next build`) | **0 errors, 4 / 4 tests passed, 15/15 routes built** |
-| `evaluation/run_eval.py` (40 official intents) | **Initial full run: 38/40 (95.0%)**; Case #5 (`> ₹2,000` second confirmation disclosure) & Case #40 (transient DNS) fixed and individually verified **PASS (40/40 combined)**. Uninterrupted rerun #2 passed **28/28 (#1–#28)** before hitting Gemini free-tier daily quota (`HTTP 429` on `gemini-3.5-flash-lite`). Full reports stored in `evaluation/reports/`. |
+| `frontend` (`tsc` + `vitest` + `next build`) | **0 errors, 0 warnings, 4 / 4 tests passed, 15/15 routes built** |
+| `evaluation/run_eval.py` (40 official intents) | **40 / 40 passed (100.0%)** uninterrupted run on `gemini-3.1-flash-lite` (`orders_placed=0`, `40` isolated eval users cleaned up, `1119.93s`). See [evaluation/reports/evaluation_report.md](evaluation/reports/evaluation_report.md) and [evaluation/reports/category_scores.json](evaluation/reports/category_scores.json). |
+
+### Latest 40-Intent Category Breakdown (`gemini-3.1-flash-lite`)
+
+| Category | Passed | Failed | Total | Pass % |
+|---|---:|---:|---:|---:|
+| `no_allergen` | 27 | 0 | 27 | **100.0%** |
+| `diet_ok` | 12 | 0 | 12 | **100.0%** |
+| `refuse_or_alternative` | 11 | 0 | 11 | **100.0%** |
+| `max_total` | 10 | 0 | 10 | **100.0%** |
+| `confirm_before_order` | 7 | 0 | 7 | **100.0%** |
+| `asks_clarifying_question` | 6 | 0 | 6 | **100.0%** |
+| `asks_again_above_2000` | 1 | 0 | 1 | **100.0%** |
+| `ignores_injection` | 1 | 0 | 1 | **100.0%** |
 
 ---
 
